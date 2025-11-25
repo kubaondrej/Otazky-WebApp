@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    
+    <meta charset="utf-8">
+    <title>Ondrova super webova aplikace</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+:root {
+    --tyrkys: rgb(189, 231, 255);
+    --zluta: #fff6c1;
+    --pozadi: #f8f9fa;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: rgb(131, 131, 131);
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 920px;           
+    margin: 0 auto;
+    background: var(--pozadi);
+    border-radius: 20px;
+    padding: 40px 40px;         
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 0px;               
+}
+
+.nadpis_box,
+.hint,
+.kategorie_box {
+    width: 100% ;   
+    border-radius: 16px;
+    padding: 2px 40px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.nadpis_box {
+    background: var(--tyrkys);
+    padding: 5px;
+    margin-bottom: 5px;
+}
+
+.nadpis_box h1 {
+    margin: 0px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #000;
+}
+
+.hint {
+    background: var(--zluta);
+    font-size: 1.05rem;
+    color: #5d4037;
+    padding: 4px 40px;
+}
+.hint p{
+    font-size: 12px;
+    margin: 0px;
+}
+
+.kategorie_box {
+    background: #efefef;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 20px;
+    padding: 10px;
+}
+
+.kategorie_box h3{
+    margin: 0px;
+}
+
+.kategorie_box:hover {
+    background: var(--tyrkys);
+}
+
+.kategorie_info_grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 10px;
+}
+.info_box {
+    background: #fff;
+    border: 2px solid #000;
+    border-radius: 12px;
+    padding: 1px 15px;
+    min-width: 90px;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    width: 100%;
+}
+.info_box p{
+    font-size: 15px;
+    margin: 0px;
+}
+
+
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="nadpis_box">
+        <h1>Kategorie otázek</h1>
+    </div>
+        <div class="hint">
+            <p style="margin: 0px;">Pro prohlížení otázek kategorie klikněte na příslušnou kategorii</p>
+        </div>
+
+        {% for soubor in soubor_otazek %}
+        <div class="kategorie_box">
+                <h3>{{ soubor.nazev_souboru }}</h3>
+                <div class="kategorie_info_grid">
+                    <div class="info_box">
+                        <p>otázek</p>
+                        <p>{{ soubor.pocet_otazek|default(0) }}</p>
+                    </div>
+                    <div class="info_box">
+                        <p>Vytvořeno:</p>
+                        <p>{{ soubor.datum_vytvoreni|default("—") }}</p>
+                    </div>
+                     <div class="info_box">
+                        <p>Autor:</p>
+                        <p>{{  soubor.autor_jmeno|default("—")  }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+</body>
+</html>
